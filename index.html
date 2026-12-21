@@ -43,7 +43,7 @@ function countBelow(arr,target){
 }
 function getPercentile(sorted,s){
   if(!sorted.length)return 0;
-  return Math.round((countBelow(sorted,s)/sorted.length)*100);
+  return Math((countBelow(sorted,s)/sorted.length)*100).toFixed(1);
 }
 
 function el(t,x,p=app,c){const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;p.append(e);return e}
