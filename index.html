@@ -49,7 +49,7 @@ function getPercentile(sorted,s){
 function el(t,x,p=app,c){const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;p.append(e);return e}
 function btn(x,f,p,c){const b=el('button',x,p,c);b.onclick=f;return b}
 function start(){app.innerHTML='';el('h1','How do your views compare to the American population?');
-el('p','This quiz contains 49 questions from the 2024 American National Election Study (ANES). The ANES is a nationally representative survey, with a sample size of ~5000 Americans.');
+el('p','This quiz contains 48 questions from the 2024 American National Election Study (ANES). The ANES is a nationally representative survey, with a sample size of ~5000 Americans. You will be scored based on the number of Americans to the "left" and "right" of you on any given issue. To compare your results to the respondents of the ANES, every respondent is score the same way you are. At the end of the quiz, you will be mapped onto the distribution of all results. Data is neither collected nor stored.');
 btn('Start the quiz',show)}
 function next(){i++;i<Q.length?show():result()}
 function show(){const q=Q[i];app.innerHTML='';const p=el('progress');p.max=Q.length;p.value=i;p.setAttribute('aria-label','Progress');
