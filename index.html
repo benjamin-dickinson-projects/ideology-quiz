@@ -57,7 +57,7 @@ btn('Start the quiz',show);
 btn('Preview results',()=>{
   Q.forEach((q,k)=>A[k]=Math.floor(Math.random()*q.points.length));
   result();
-});
+},undefined,'preview'));
 }
   
 function next(){i++;i<Q.length?show():result()}
@@ -82,7 +82,6 @@ if(pct>=50){
   el('h1','Your responses are more liberal than '+liberal+'% of Americans');
 }
                   
-el('p','Score: '+Math.round(s)+'. Lower is more liberal, higher is more conservative.');
 const g=el('div');g.innerHTML='<svg viewBox="0 0 600 220" role="img" aria-label="Distribution of respondent scores">'+c.map((n,k)=>`<rect x="${x(e[k])}" y="${200-n/m*180}" width="5" height="${n/m*180}" fill="var(--soft)"/>`).join('')+`<line x1="${x(s)}" x2="${x(s)}" y1="8" y2="200" stroke="var(--ac)" stroke-width="4"/><text x="0" y="218" fill="currentColor">More liberal</text><text x="600" y="218" text-anchor="end" fill="currentColor">More conservative</text></svg>`;
 el('p','The bar shows your position amongst all respondents.');again()}
 el('p','Score: '+Math.round(s)+'. Lower is more liberal, higher is more conservative.');
