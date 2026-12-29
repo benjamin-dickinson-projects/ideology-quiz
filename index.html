@@ -52,12 +52,13 @@ function start(){app.innerHTML='';el('h1','How do your views compare to the Amer
 el('p','This quiz contains 48 questions from the 2024 American National Election Study (ANES). The ANES is a nationally representative survey, with a sample size of ~5000 Americans.');
 el('p', 'You will be scored based on the number of Americans to the "left" and "right" of you on any given issue. To compare your results to the respondents of the ANES, every respondent is scored the same way you are. At the end of the quiz, you will be mapped onto the distribution of all results. Data is not stored.');
 
-btn('Start the quiz',show)}
-
-btn('Preview results',show){
+btn('Start the quiz',show);
+                 
+btn('Preview results',()=>{
   Q.forEach((q,k)=>A[k]=Math.floor(Math.random()*q.points.length));
   result();
 });
+}
   
 function next(){i++;i<Q.length?show():result()}
 function show(){const q=Q[i];app.innerHTML='';const p=el('progress');p.max=Q.length;p.value=i;p.setAttribute('aria-label','Progress');
