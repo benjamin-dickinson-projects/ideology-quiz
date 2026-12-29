@@ -57,7 +57,7 @@ btn('Start the quiz',show);
 btn('Preview results',()=>{
   Q.forEach((q,k)=>A[k]=Math.floor(Math.random()*q.points.length));
   result();
-},undefined,'preview'));
+},undefined,'preview');
 }
   
 function next(){i++;i<Q.length?show():result()}
