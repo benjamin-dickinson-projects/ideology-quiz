@@ -54,7 +54,7 @@ el('p', 'You will be scored based on the number of Americans to the "left" and "
 
 btn('Start the quiz',show)}
 
-btn('Preview results',()=>{
+btn('Preview results',show){
   Q.forEach((q,k)=>A[k]=Math.floor(Math.random()*q.points.length));
   result();
 });
